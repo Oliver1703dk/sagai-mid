@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SensorReading",
+  "description": "IoT temperature/humidity sensor reading",
+  "type": "object",
+  "properties": {
+    "device_id": { "type": "string" },
+    "temp_celsius": { "type": "number" },
+    "humidity_pct": { "type": "number" },
+    "battery_volts": { "type": "number" },
+    "ts": { "type": "string", "format": "date-time" }
+  },
+  "required": ["device_id", "temp_celsius", "humidity_pct", "battery_volts", "ts"]
+}

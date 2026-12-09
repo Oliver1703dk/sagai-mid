@@ -1,0 +1,100 @@
+{
+  "scenario_id": "scenario_10",
+  "name": "Combined complex IoT gateway to analytics",
+  "description": "Combines nesting-to-flattening, unit conversion, naming, aggregation, type conversion, and cardinality change",
+  "mismatch_types": ["NESTING_MISMATCH", "UNIT_MISMATCH", "NAME_MISMATCH", "TYPE_MISMATCH", "CARDINALITY_MISMATCH", "FIELD_EXTRA"],
+  "source_schema": {
+    "type": "object",
+    "properties": {
+      "gatewayId": { "type": "string" },
+      "location": {
+        "type": "object",
+        "properties": {
+          "site_name": { "type": "string" },
+          "coordinates": {
+            "type": "object",
+            "properties": {
+              "lat": { "type": "number" },
+              "lng": { "type": "number" }
+            },
+            "required": ["lat", "lng"]
+          }
+        },
+        "required": ["site_name", "coordinates"]
+      },
+      "sensors": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string" },
+            "temp_celsius": { "type": "number" },
+            "humidity_pct": { "type": "number" }
+          },
+          "required": ["id", "temp_celsius", "humidity_pct"]
+        }
+      },
+      "reportTime": { "type": "string", "format": "date-time" },
+      "firmwareVersion": { "type": "string" },
+      "tags": { "type": "string" }
+    },
+    "required": ["gatewayId", "location", "sensors", "reportTime"]
+  },
+  "target_schema": {
+    "type": "object",
+    "properties": {
+      "gateway_id": { "type": "string" },
+      "site_name": { "type": "string" },
+      "latitude": { "type": "number" },
+      "longitude": { "type": "number" },
+      "avg_temp_fahrenheit": { "type": "number" },
+      "avg_humidity": { "type": "number" },
+      "sensor_count": { "type": "integer" },
+      "report_epoch": { "type": "integer" },
+      "labels": {
+        "type": "array",
+        "items": { "type": "string" }
+      }
+    },
+    "required": ["gateway_id", "site_name", "latitude", "longitude", "avg_temp_fahrenheit", "avg_humidity", "sensor_count", "report_epoch"]
+  },
+  "source_data": {
+    "gatewayId": "gw-ams-042",
+    "location": {
+      "site_name": "Amsterdam Office",
+      "coordinates": { "lat": 52.3676, "lng": 4.9041 }
+    },
+    "sensors": [
+      { "id": "s1", "temp_celsius": 22.5, "humidity_pct": 55.0 },
+      { "id": "s2", "temp_celsius": 23.1, "humidity_pct": 58.0 },
+      { "id": "s3", "temp_celsius": 21.8, "humidity_pct": 52.0 }
+    ],
+    "reportTime": "2026-06-23T11:00:00Z",
+    "firmwareVersion": "3.1.0",
+    "tags": "production,floor-2,hvac"
+  },
+  "expected_output": {
+    "gateway_id": "gw-ams-042",
+    "site_name": "Amsterdam Office",
+    "latitude": 52.3676,
+    "longitude": 4.9041,
+    "avg_temp_fahrenheit": 72.4,
+    "avg_humidity": 55.0,
+    "sensor_count": 3,
+    "report_epoch": 1782212400,
+    "labels": ["production", "floor-2", "hvac"]
+  },
+  "expected_mismatches": [
+    { "source_path": "gatewayId", "target_path": "gateway_id", "mismatch_type": "NAME_MISMATCH" },
+    { "source_path": "location.site_name", "target_path": "site_name", "mismatch_type": "NESTING_MISMATCH" },
+    { "source_path": "location.coordinates.lat", "target_path": "latitude", "mismatch_type": "NESTING_MISMATCH" },
+    { "source_path": "location.coordinates.lng", "target_path": "longitude", "mismatch_type": "NESTING_MISMATCH" },
+    { "source_path": "sensors", "target_path": "avg_temp_fahrenheit", "mismatch_type": "CARDINALITY_MISMATCH" },
+    { "source_path": "sensors", "target_path": "avg_humidity", "mismatch_type": "CARDINALITY_MISMATCH" },
+    { "source_path": "sensors", "target_path": "sensor_count", "mismatch_type": "CARDINALITY_MISMATCH" },
+    { "source_path": "reportTime", "target_path": "report_epoch", "mismatch_type": "TYPE_MISMATCH" },
+    { "source_path": "tags", "target_path": "labels", "mismatch_type": "CARDINALITY_MISMATCH" },
+    { "source_path": "firmwareVersion", "target_path": "", "mismatch_type": "FIELD_EXTRA" }
+  ],
+  "notes": "Kitchen-sink scenario combining all mismatch types. avg_temp_fahrenheit requires aggregation + unit conversion: mean([22.5,23.1,21.8])=22.47C -> round(22.47*9/5+32,1)=72.4F. tags string split to labels array."
+}

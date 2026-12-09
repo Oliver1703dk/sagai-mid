@@ -1,0 +1,64 @@
+{
+  "scenario_id": "scenario_04",
+  "name": "Multi-sensor aggregation",
+  "description": "Array of sensor readings aggregated to summary statistics (avg, min, max, count)",
+  "mismatch_types": ["CARDINALITY_MISMATCH", "NESTING_MISMATCH", "NAME_MISMATCH"],
+  "source_schema": {
+    "type": "object",
+    "properties": {
+      "sensor_group": { "type": "string" },
+      "readings": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "sensor_id": { "type": "string" },
+            "value": { "type": "number" },
+            "unit": { "type": "string" }
+          },
+          "required": ["sensor_id", "value", "unit"]
+        }
+      },
+      "collected_at": { "type": "string", "format": "date-time" }
+    },
+    "required": ["sensor_group", "readings", "collected_at"]
+  },
+  "target_schema": {
+    "type": "object",
+    "properties": {
+      "group_name": { "type": "string" },
+      "avg_value": { "type": "number" },
+      "min_value": { "type": "number" },
+      "max_value": { "type": "number" },
+      "sensor_count": { "type": "integer" },
+      "timestamp": { "type": "string", "format": "date-time" }
+    },
+    "required": ["group_name", "avg_value", "min_value", "max_value", "sensor_count", "timestamp"]
+  },
+  "source_data": {
+    "sensor_group": "building-a-floor-3",
+    "readings": [
+      { "sensor_id": "t-301", "value": 22.1, "unit": "celsius" },
+      { "sensor_id": "t-302", "value": 23.4, "unit": "celsius" },
+      { "sensor_id": "t-303", "value": 21.8, "unit": "celsius" }
+    ],
+    "collected_at": "2026-06-23T12:00:00Z"
+  },
+  "expected_output": {
+    "group_name": "building-a-floor-3",
+    "avg_value": 22.43,
+    "min_value": 21.8,
+    "max_value": 23.4,
+    "sensor_count": 3,
+    "timestamp": "2026-06-23T12:00:00Z"
+  },
+  "expected_mismatches": [
+    { "source_path": "sensor_group", "target_path": "group_name", "mismatch_type": "NAME_MISMATCH" },
+    { "source_path": "readings", "target_path": "avg_value", "mismatch_type": "CARDINALITY_MISMATCH" },
+    { "source_path": "readings", "target_path": "min_value", "mismatch_type": "CARDINALITY_MISMATCH" },
+    { "source_path": "readings", "target_path": "max_value", "mismatch_type": "CARDINALITY_MISMATCH" },
+    { "source_path": "readings", "target_path": "sensor_count", "mismatch_type": "CARDINALITY_MISMATCH" },
+    { "source_path": "collected_at", "target_path": "timestamp", "mismatch_type": "NAME_MISMATCH" }
+  ],
+  "notes": "Hard scenario: requires aggregation (avg/min/max/count) of array values. Fallback cannot handle this; demonstrates LLM value."
+}

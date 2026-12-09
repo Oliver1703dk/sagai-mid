@@ -1,0 +1,50 @@
+{
+  "scenario_id": "scenario_02",
+  "name": "Temp sensor to analytics platform",
+  "description": "IoT sensor reading to analytics platform with unit conversion and field renaming",
+  "mismatch_types": ["UNIT_MISMATCH", "NAME_MISMATCH"],
+  "source_schema": {
+    "type": "object",
+    "properties": {
+      "device_id": { "type": "string" },
+      "temp_celsius": { "type": "number" },
+      "humidity_pct": { "type": "number" },
+      "battery_volts": { "type": "number" },
+      "ts": { "type": "string", "format": "date-time" }
+    },
+    "required": ["device_id", "temp_celsius", "humidity_pct", "battery_volts", "ts"]
+  },
+  "target_schema": {
+    "type": "object",
+    "properties": {
+      "sensor_id": { "type": "string" },
+      "temperature_fahrenheit": { "type": "number" },
+      "relative_humidity": { "type": "number" },
+      "battery_level": { "type": "number" },
+      "timestamp": { "type": "string", "format": "date-time" }
+    },
+    "required": ["sensor_id", "temperature_fahrenheit", "relative_humidity", "battery_level", "timestamp"]
+  },
+  "source_data": {
+    "device_id": "sensor-042",
+    "temp_celsius": 22.0,
+    "humidity_pct": 65.0,
+    "battery_volts": 3.7,
+    "ts": "2026-06-23T10:15:00Z"
+  },
+  "expected_output": {
+    "sensor_id": "sensor-042",
+    "temperature_fahrenheit": 71.6,
+    "relative_humidity": 65.0,
+    "battery_level": 3.7,
+    "timestamp": "2026-06-23T10:15:00Z"
+  },
+  "expected_mismatches": [
+    { "source_path": "device_id", "target_path": "sensor_id", "mismatch_type": "NAME_MISMATCH" },
+    { "source_path": "temp_celsius", "target_path": "temperature_fahrenheit", "mismatch_type": "UNIT_MISMATCH" },
+    { "source_path": "humidity_pct", "target_path": "relative_humidity", "mismatch_type": "NAME_MISMATCH" },
+    { "source_path": "battery_volts", "target_path": "battery_level", "mismatch_type": "NAME_MISMATCH" },
+    { "source_path": "ts", "target_path": "timestamp", "mismatch_type": "NAME_MISMATCH" }
+  ],
+  "notes": "IoT REST bridge scenario. Celsius-to-Fahrenheit conversion; all other fields are renames."
+}

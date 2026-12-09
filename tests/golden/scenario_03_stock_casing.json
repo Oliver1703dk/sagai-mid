@@ -1,0 +1,60 @@
+{
+  "scenario_id": "scenario_03",
+  "name": "Stock ticker REST camelCase to GraphQL snake_case",
+  "description": "Pure naming convention change from camelCase REST to snake_case GraphQL",
+  "mismatch_types": ["NAME_MISMATCH"],
+  "source_schema": {
+    "type": "object",
+    "properties": {
+      "tickerSymbol": { "type": "string" },
+      "companyName": { "type": "string" },
+      "lastPrice": { "type": "number" },
+      "priceChange": { "type": "number" },
+      "percentChange": { "type": "number" },
+      "tradingVolume": { "type": "integer" },
+      "marketCap": { "type": "number" }
+    },
+    "required": ["tickerSymbol", "companyName", "lastPrice", "priceChange", "percentChange", "tradingVolume", "marketCap"]
+  },
+  "target_schema": {
+    "type": "object",
+    "properties": {
+      "ticker_symbol": { "type": "string" },
+      "company_name": { "type": "string" },
+      "last_price": { "type": "number" },
+      "price_change": { "type": "number" },
+      "percent_change": { "type": "number" },
+      "trading_volume": { "type": "integer" },
+      "market_cap": { "type": "number" }
+    },
+    "required": ["ticker_symbol", "company_name", "last_price", "price_change", "percent_change", "trading_volume", "market_cap"]
+  },
+  "source_data": {
+    "tickerSymbol": "AAPL",
+    "companyName": "Apple Inc.",
+    "lastPrice": 198.50,
+    "priceChange": 2.35,
+    "percentChange": 1.2,
+    "tradingVolume": 45200000,
+    "marketCap": 3080000000000
+  },
+  "expected_output": {
+    "ticker_symbol": "AAPL",
+    "company_name": "Apple Inc.",
+    "last_price": 198.50,
+    "price_change": 2.35,
+    "percent_change": 1.2,
+    "trading_volume": 45200000,
+    "market_cap": 3080000000000
+  },
+  "expected_mismatches": [
+    { "source_path": "tickerSymbol", "target_path": "ticker_symbol", "mismatch_type": "NAME_MISMATCH" },
+    { "source_path": "companyName", "target_path": "company_name", "mismatch_type": "NAME_MISMATCH" },
+    { "source_path": "lastPrice", "target_path": "last_price", "mismatch_type": "NAME_MISMATCH" },
+    { "source_path": "priceChange", "target_path": "price_change", "mismatch_type": "NAME_MISMATCH" },
+    { "source_path": "percentChange", "target_path": "percent_change", "mismatch_type": "NAME_MISMATCH" },
+    { "source_path": "tradingVolume", "target_path": "trading_volume", "mismatch_type": "NAME_MISMATCH" },
+    { "source_path": "marketCap", "target_path": "market_cap", "mismatch_type": "NAME_MISMATCH" }
+  ],
+  "notes": "REST-to-GraphQL naming convention bridge. Values unchanged, only key casing differs."
+}

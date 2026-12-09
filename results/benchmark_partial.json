@@ -1,0 +1,226 @@
+{
+  "config": {
+    "num_runs": 2,
+    "strategies": [
+      "DIRECT"
+    ],
+    "modes": [
+      "WITHOUT_SAFEGUARDS"
+    ],
+    "scenario_ids": [
+      "scenario_01_weather_version"
+    ],
+    "openai_model": "gpt-4o",
+    "openai_base_url": null,
+    "provider": "openai",
+    "temperature": 0.0,
+    "reasoning_effort": "low",
+    "timeout": 30.0,
+    "value_tolerance": 0.01,
+    "cache_between_runs": true,
+    "output_dir": "results",
+    "delay_between_runs": 0.0
+  },
+  "started_at": "2026-02-11T16:50:13.546743Z",
+  "finished_at": "2026-02-11T16:50:13.547844Z",
+  "model": "gpt-4o",
+  "provider": "openai",
+  "scenario_summaries": [
+    {
+      "scenario_id": "scenario_01_weather_version",
+      "strategy": "DIRECT",
+      "mode": "WITHOUT_SAFEGUARDS",
+      "pass_at_1": 1.0,
+      "mean_f1": 1.0,
+      "std_f1": 0.0,
+      "mean_value_accuracy": 1.0,
+      "mean_latency_ms": 0.21052049123682082,
+      "std_latency_ms": 0.05913182266562558,
+      "p50_latency_ms": 0.21052049123682082,
+      "p95_latency_ms": 0.24815175274852663,
+      "mean_detect_latency_ms": 0.06895797559991479,
+      "mean_resolve_latency_ms": 0.14156251563690603,
+      "mean_safeguard_latency_ms": 0.0,
+      "mean_total_tokens": 375.0,
+      "fallback_trigger_rate": 0.0,
+      "ensemble_trigger_rate": 0.0,
+      "mean_detection_precision": 0.14285714285714285,
+      "mean_detection_recall": 0.2,
+      "cache_hit_rate": 0.5,
+      "runs": [
+        {
+          "scenario_id": "scenario_01_weather_version",
+          "run_index": 0,
+          "strategy": "DIRECT",
+          "mode": "WITHOUT_SAFEGUARDS",
+          "correctness": {
+            "exact_match": true,
+            "field_precision": 1.0,
+            "field_recall": 1.0,
+            "field_f1": 1.0,
+            "value_accuracy": 1.0,
+            "detection_precision": 0.14285714285714285,
+            "detection_recall": 0.2
+          },
+          "performance": {
+            "detect_latency_ms": 0.07037498289719224,
+            "resolve_latency_ms": 0.18195802113041282,
+            "safeguard_latency_ms": 0.0,
+            "total_latency_ms": 0.25233300402760506,
+            "detect_tokens": {
+              "prompt_tokens": 100,
+              "completion_tokens": 50,
+              "total_tokens": 150
+            },
+            "resolve_tokens": {
+              "prompt_tokens": 200,
+              "completion_tokens": 100,
+              "total_tokens": 300
+            },
+            "safeguard_tokens": {
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "total_tokens": 0
+            },
+            "total_tokens": {
+              "prompt_tokens": 300,
+              "completion_tokens": 150,
+              "total_tokens": 450
+            },
+            "cache_hit": false
+          },
+          "safeguard_method": null,
+          "error": null,
+          "transformed_data": {
+            "location": {
+              "name": "Amsterdam"
+            },
+            "measurements": {
+              "temp_f": 65.3,
+              "humidity": 72.0,
+              "wind_mph": 9.51
+            },
+            "recorded_at": 1782225000
+          },
+          "detected_mismatches": [
+            {
+              "source_path": "humidity_percent",
+              "target_path": ""
+            },
+            {
+              "source_path": "temperature_celsius",
+              "target_path": ""
+            },
+            {
+              "source_path": "timestamp",
+              "target_path": ""
+            },
+            {
+              "source_path": "wind_speed_kmh",
+              "target_path": ""
+            },
+            {
+              "source_path": "",
+              "target_path": "measurements"
+            },
+            {
+              "source_path": "",
+              "target_path": "recorded_at"
+            },
+            {
+              "source_path": "city",
+              "target_path": "location.name"
+            }
+          ]
+        },
+        {
+          "scenario_id": "scenario_01_weather_version",
+          "run_index": 1,
+          "strategy": "DIRECT",
+          "mode": "WITHOUT_SAFEGUARDS",
+          "correctness": {
+            "exact_match": true,
+            "field_precision": 1.0,
+            "field_recall": 1.0,
+            "field_f1": 1.0,
+            "value_accuracy": 1.0,
+            "detection_precision": 0.14285714285714285,
+            "detection_recall": 0.2
+          },
+          "performance": {
+            "detect_latency_ms": 0.06754096830263734,
+            "resolve_latency_ms": 0.10116701014339924,
+            "safeguard_latency_ms": 0.0,
+            "total_latency_ms": 0.16870797844603658,
+            "detect_tokens": {
+              "prompt_tokens": 100,
+              "completion_tokens": 50,
+              "total_tokens": 150
+            },
+            "resolve_tokens": {
+              "prompt_tokens": 100,
+              "completion_tokens": 50,
+              "total_tokens": 150
+            },
+            "safeguard_tokens": {
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "total_tokens": 0
+            },
+            "total_tokens": {
+              "prompt_tokens": 200,
+              "completion_tokens": 100,
+              "total_tokens": 300
+            },
+            "cache_hit": true
+          },
+          "safeguard_method": null,
+          "error": null,
+          "transformed_data": {
+            "location": {
+              "name": "Amsterdam"
+            },
+            "measurements": {
+              "temp_f": 65.3,
+              "humidity": 72.0,
+              "wind_mph": 9.51
+            },
+            "recorded_at": 1782225000
+          },
+          "detected_mismatches": [
+            {
+              "source_path": "humidity_percent",
+              "target_path": ""
+            },
+            {
+              "source_path": "temperature_celsius",
+              "target_path": ""
+            },
+            {
+              "source_path": "timestamp",
+              "target_path": ""
+            },
+            {
+              "source_path": "wind_speed_kmh",
+              "target_path": ""
+            },
+            {
+              "source_path": "",
+              "target_path": "measurements"
+            },
+            {
+              "source_path": "",
+              "target_path": "recorded_at"
+            },
+            {
+              "source_path": "city",
+              "target_path": "location.name"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_tokens_consumed": 750,
+  "total_cost_usd": 0.00375
+}

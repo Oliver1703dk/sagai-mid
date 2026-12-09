@@ -1,0 +1,50 @@
+{
+  "scenario_id": "scenario_07",
+  "name": "Metric name normalization (OpenTelemetry style)",
+  "description": "Short metric names to OpenTelemetry-style dotted flat keys",
+  "mismatch_types": ["NAME_MISMATCH"],
+  "source_schema": {
+    "type": "object",
+    "properties": {
+      "cpu_usage_pct": { "type": "number" },
+      "mem_used_bytes": { "type": "integer" },
+      "disk_read_bps": { "type": "integer" },
+      "net_in_bytes_sec": { "type": "integer" },
+      "uptime_secs": { "type": "integer" }
+    },
+    "required": ["cpu_usage_pct", "mem_used_bytes", "disk_read_bps", "net_in_bytes_sec", "uptime_secs"]
+  },
+  "target_schema": {
+    "type": "object",
+    "properties": {
+      "system.cpu.utilization": { "type": "number" },
+      "system.memory.usage": { "type": "integer" },
+      "system.disk.io.read": { "type": "integer" },
+      "system.network.io.receive": { "type": "integer" },
+      "system.uptime": { "type": "integer" }
+    },
+    "required": ["system.cpu.utilization", "system.memory.usage", "system.disk.io.read", "system.network.io.receive", "system.uptime"]
+  },
+  "source_data": {
+    "cpu_usage_pct": 73.2,
+    "mem_used_bytes": 8589934592,
+    "disk_read_bps": 104857600,
+    "net_in_bytes_sec": 52428800,
+    "uptime_secs": 1209600
+  },
+  "expected_output": {
+    "system.cpu.utilization": 73.2,
+    "system.memory.usage": 8589934592,
+    "system.disk.io.read": 104857600,
+    "system.network.io.receive": 52428800,
+    "system.uptime": 1209600
+  },
+  "expected_mismatches": [
+    { "source_path": "cpu_usage_pct", "target_path": "system.cpu.utilization", "mismatch_type": "NAME_MISMATCH" },
+    { "source_path": "mem_used_bytes", "target_path": "system.memory.usage", "mismatch_type": "NAME_MISMATCH" },
+    { "source_path": "disk_read_bps", "target_path": "system.disk.io.read", "mismatch_type": "NAME_MISMATCH" },
+    { "source_path": "net_in_bytes_sec", "target_path": "system.network.io.receive", "mismatch_type": "NAME_MISMATCH" },
+    { "source_path": "uptime_secs", "target_path": "system.uptime", "mismatch_type": "NAME_MISMATCH" }
+  ],
+  "notes": "Hard scenario: target uses dotted flat keys (OpenTelemetry naming), NOT nested paths. Fallback's _set_nested_value interprets dots as nesting, so only LLM can resolve correctly."
+}

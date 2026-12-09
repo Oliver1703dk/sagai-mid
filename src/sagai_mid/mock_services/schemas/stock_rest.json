@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StockTickerREST",
+  "description": "REST stock ticker response (camelCase)",
+  "type": "object",
+  "properties": {
+    "tickerSymbol": { "type": "string" },
+    "companyName": { "type": "string" },
+    "lastPrice": { "type": "number" },
+    "priceChange": { "type": "number" },
+    "percentChange": { "type": "number" },
+    "tradingVolume": { "type": "integer" },
+    "marketCap": { "type": "number" }
+  },
+  "required": ["tickerSymbol", "companyName", "lastPrice", "priceChange", "percentChange", "tradingVolume", "marketCap"]
+}

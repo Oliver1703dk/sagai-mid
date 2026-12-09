@@ -1,0 +1,64 @@
+{
+  "scenario_id": "scenario_01",
+  "name": "Weather API version migration",
+  "description": "Flat REST v1 to nested REST v2 with unit conversions and timestamp type change",
+  "mismatch_types": ["NESTING_MISMATCH", "UNIT_MISMATCH", "NAME_MISMATCH", "TYPE_MISMATCH"],
+  "source_schema": {
+    "type": "object",
+    "properties": {
+      "city": { "type": "string" },
+      "temperature_celsius": { "type": "number" },
+      "humidity_percent": { "type": "integer" },
+      "wind_speed_kmh": { "type": "number" },
+      "timestamp": { "type": "string", "format": "date-time" }
+    },
+    "required": ["city", "temperature_celsius", "humidity_percent", "wind_speed_kmh"]
+  },
+  "target_schema": {
+    "type": "object",
+    "properties": {
+      "location": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" }
+        },
+        "required": ["name"]
+      },
+      "measurements": {
+        "type": "object",
+        "properties": {
+          "temp_f": { "type": "number" },
+          "humidity": { "type": "number" },
+          "wind_mph": { "type": "number" }
+        },
+        "required": ["temp_f", "humidity", "wind_mph"]
+      },
+      "recorded_at": { "type": "integer", "description": "Unix epoch timestamp" }
+    },
+    "required": ["location", "measurements"]
+  },
+  "source_data": {
+    "city": "Amsterdam",
+    "temperature_celsius": 18.5,
+    "humidity_percent": 72,
+    "wind_speed_kmh": 15.3,
+    "timestamp": "2026-06-23T14:30:00Z"
+  },
+  "expected_output": {
+    "location": { "name": "Amsterdam" },
+    "measurements": {
+      "temp_f": 65.3,
+      "humidity": 72.0,
+      "wind_mph": 9.51
+    },
+    "recorded_at": 1782225000
+  },
+  "expected_mismatches": [
+    { "source_path": "city", "target_path": "location.name", "mismatch_type": "NESTING_MISMATCH" },
+    { "source_path": "temperature_celsius", "target_path": "measurements.temp_f", "mismatch_type": "UNIT_MISMATCH" },
+    { "source_path": "humidity_percent", "target_path": "measurements.humidity", "mismatch_type": "NAME_MISMATCH" },
+    { "source_path": "wind_speed_kmh", "target_path": "measurements.wind_mph", "mismatch_type": "UNIT_MISMATCH" },
+    { "source_path": "timestamp", "target_path": "recorded_at", "mismatch_type": "TYPE_MISMATCH" }
+  ],
+  "notes": "Reuses existing conftest.py weather schemas and data. Tests flat-to-nested, unit conversion, and ISO-to-epoch."
+}

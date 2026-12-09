@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AnalyticsReading",
+  "description": "Analytics platform sensor reading",
+  "type": "object",
+  "properties": {
+    "sensor_id": { "type": "string" },
+    "temperature_fahrenheit": { "type": "number" },
+    "relative_humidity": { "type": "number" },
+    "battery_level": { "type": "number" },
+    "timestamp": { "type": "string", "format": "date-time" }
+  },
+  "required": ["sensor_id", "temperature_fahrenheit", "relative_humidity", "battery_level", "timestamp"]
+}

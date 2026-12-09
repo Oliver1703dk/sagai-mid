@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WeatherV2",
+  "description": "Nested weather API response (v2)",
+  "type": "object",
+  "properties": {
+    "location": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" }
+      },
+      "required": ["name"]
+    },
+    "measurements": {
+      "type": "object",
+      "properties": {
+        "temp_f": { "type": "number" },
+        "humidity": { "type": "number" },
+        "wind_mph": { "type": "number" }
+      },
+      "required": ["temp_f", "humidity", "wind_mph"]
+    },
+    "recorded_at": { "type": "integer", "description": "Unix epoch timestamp" }
+  },
+  "required": ["location", "measurements"]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WeatherV1",
+  "description": "Flat weather API response (v1)",
+  "type": "object",
+  "properties": {
+    "city": { "type": "string" },
+    "temperature_celsius": { "type": "number" },
+    "humidity_percent": { "type": "integer" },
+    "wind_speed_kmh": { "type": "number" },
+    "timestamp": { "type": "string", "format": "date-time" }
+  },
+  "required": ["city", "temperature_celsius", "humidity_percent", "wind_speed_kmh"]
+}

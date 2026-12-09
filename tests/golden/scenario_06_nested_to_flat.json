@@ -1,0 +1,79 @@
+{
+  "scenario_id": "scenario_06",
+  "name": "Nested device state to flat log entry",
+  "description": "Deeply nested device object flattened to root-level log fields",
+  "mismatch_types": ["NESTING_MISMATCH", "NAME_MISMATCH"],
+  "source_schema": {
+    "type": "object",
+    "properties": {
+      "device": {
+        "type": "object",
+        "properties": {
+          "info": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "type": { "type": "string" },
+              "firmware": { "type": "string" }
+            },
+            "required": ["id", "type", "firmware"]
+          },
+          "status": {
+            "type": "object",
+            "properties": {
+              "online": { "type": "boolean" },
+              "last_seen": { "type": "string", "format": "date-time" },
+              "error_code": { "type": "integer" }
+            },
+            "required": ["online", "last_seen", "error_code"]
+          }
+        },
+        "required": ["info", "status"]
+      }
+    },
+    "required": ["device"]
+  },
+  "target_schema": {
+    "type": "object",
+    "properties": {
+      "device_id": { "type": "string" },
+      "device_type": { "type": "string" },
+      "firmware_version": { "type": "string" },
+      "is_online": { "type": "boolean" },
+      "last_seen": { "type": "string", "format": "date-time" },
+      "error_code": { "type": "integer" }
+    },
+    "required": ["device_id", "device_type", "firmware_version", "is_online", "last_seen", "error_code"]
+  },
+  "source_data": {
+    "device": {
+      "info": {
+        "id": "gw-eu-west-001",
+        "type": "temperature_gateway",
+        "firmware": "2.4.1"
+      },
+      "status": {
+        "online": true,
+        "last_seen": "2026-06-23T08:00:00Z",
+        "error_code": 0
+      }
+    }
+  },
+  "expected_output": {
+    "device_id": "gw-eu-west-001",
+    "device_type": "temperature_gateway",
+    "firmware_version": "2.4.1",
+    "is_online": true,
+    "last_seen": "2026-06-23T08:00:00Z",
+    "error_code": 0
+  },
+  "expected_mismatches": [
+    { "source_path": "device.info.id", "target_path": "device_id", "mismatch_type": "NESTING_MISMATCH" },
+    { "source_path": "device.info.type", "target_path": "device_type", "mismatch_type": "NESTING_MISMATCH" },
+    { "source_path": "device.info.firmware", "target_path": "firmware_version", "mismatch_type": "NAME_MISMATCH" },
+    { "source_path": "device.status.online", "target_path": "is_online", "mismatch_type": "NAME_MISMATCH" },
+    { "source_path": "device.status.last_seen", "target_path": "last_seen", "mismatch_type": "NESTING_MISMATCH" },
+    { "source_path": "device.status.error_code", "target_path": "error_code", "mismatch_type": "NESTING_MISMATCH" }
+  ],
+  "notes": "Nested-to-flat flattening. Tests 3-level deep source paths mapped to root-level target fields."
+}

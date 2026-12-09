@@ -1,0 +1,60 @@
+{
+  "scenario_id": "scenario_08",
+  "name": "Missing optional fields (wide to narrow)",
+  "description": "Wide user profile mapped to narrow target with only 3 fields, dropping extras",
+  "mismatch_types": ["FIELD_MISSING", "FIELD_EXTRA", "NAME_MISMATCH"],
+  "source_schema": {
+    "type": "object",
+    "properties": {
+      "user_id": { "type": "string" },
+      "name": { "type": "string" },
+      "email": { "type": "string", "format": "email" },
+      "phone": { "type": "string" },
+      "address": { "type": "string" },
+      "preferences": {
+        "type": "object",
+        "properties": {
+          "language": { "type": "string" },
+          "timezone": { "type": "string" },
+          "newsletter": { "type": "boolean" }
+        }
+      }
+    },
+    "required": ["user_id", "name", "email"]
+  },
+  "target_schema": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "string" },
+      "display_name": { "type": "string" },
+      "contact_email": { "type": "string", "format": "email" }
+    },
+    "required": ["id", "display_name", "contact_email"]
+  },
+  "source_data": {
+    "user_id": "usr-12345",
+    "name": "Jan de Vries",
+    "email": "jan@example.com",
+    "phone": "+31-20-555-0100",
+    "address": "Herengracht 100, Amsterdam",
+    "preferences": {
+      "language": "nl",
+      "timezone": "Europe/Amsterdam",
+      "newsletter": true
+    }
+  },
+  "expected_output": {
+    "id": "usr-12345",
+    "display_name": "Jan de Vries",
+    "contact_email": "jan@example.com"
+  },
+  "expected_mismatches": [
+    { "source_path": "user_id", "target_path": "id", "mismatch_type": "NAME_MISMATCH" },
+    { "source_path": "name", "target_path": "display_name", "mismatch_type": "NAME_MISMATCH" },
+    { "source_path": "email", "target_path": "contact_email", "mismatch_type": "NAME_MISMATCH" },
+    { "source_path": "phone", "target_path": "", "mismatch_type": "FIELD_EXTRA" },
+    { "source_path": "address", "target_path": "", "mismatch_type": "FIELD_EXTRA" },
+    { "source_path": "preferences", "target_path": "", "mismatch_type": "FIELD_EXTRA" }
+  ],
+  "notes": "Tests field dropping (FIELD_EXTRA) and semantic name mapping. Source has 6+ fields, target only 3."
+}

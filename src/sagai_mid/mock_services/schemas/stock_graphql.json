@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StockTickerGraphQL",
+  "description": "GraphQL stock ticker response (snake_case)",
+  "type": "object",
+  "properties": {
+    "ticker_symbol": { "type": "string" },
+    "company_name": { "type": "string" },
+    "last_price": { "type": "number" },
+    "price_change": { "type": "number" },
+    "percent_change": { "type": "number" },
+    "trading_volume": { "type": "integer" },
+    "market_cap": { "type": "number" }
+  },
+  "required": ["ticker_symbol", "company_name", "last_price", "price_change", "percent_change", "trading_volume", "market_cap"]
+}

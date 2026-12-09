@@ -1,0 +1,59 @@
+{
+  "scenario_id": "scenario_09",
+  "name": "Array to single value unwrap",
+  "description": "Single-element array unwrapped to a single object",
+  "mismatch_types": ["CARDINALITY_MISMATCH", "NAME_MISMATCH"],
+  "source_schema": {
+    "type": "object",
+    "properties": {
+      "order_id": { "type": "string" },
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "product_name": { "type": "string" },
+            "quantity": { "type": "integer" },
+            "price": { "type": "number" }
+          },
+          "required": ["product_name", "quantity", "price"]
+        }
+      },
+      "total": { "type": "number" }
+    },
+    "required": ["order_id", "items", "total"]
+  },
+  "target_schema": {
+    "type": "object",
+    "properties": {
+      "order_id": { "type": "string" },
+      "item": {
+        "type": "object",
+        "properties": {
+          "product_name": { "type": "string" },
+          "quantity": { "type": "integer" },
+          "price": { "type": "number" }
+        },
+        "required": ["product_name", "quantity", "price"]
+      },
+      "total": { "type": "number" }
+    },
+    "required": ["order_id", "item", "total"]
+  },
+  "source_data": {
+    "order_id": "ORD-2026-001",
+    "items": [
+      { "product_name": "USB-C Cable", "quantity": 2, "price": 12.99 }
+    ],
+    "total": 25.98
+  },
+  "expected_output": {
+    "order_id": "ORD-2026-001",
+    "item": { "product_name": "USB-C Cable", "quantity": 2, "price": 12.99 },
+    "total": 25.98
+  },
+  "expected_mismatches": [
+    { "source_path": "items", "target_path": "item", "mismatch_type": "CARDINALITY_MISMATCH" }
+  ],
+  "notes": "Single-element array unwrap to object. order_id and total pass through unchanged."
+}
